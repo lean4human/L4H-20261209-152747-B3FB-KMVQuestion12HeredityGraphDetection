@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional evolution algebras over the same field $K$ of characteristic zero, with specified natural bases $(e_i)_{i\\in I}$ and $(f_i)_{i\\in I}$ indexed by the same finite set.",
+      "id": "field-and-finite-presentations",
+      "lean_fragment": "∀ (K : Type) [Field K] [CharZero K]\n    (V W ι : Type) [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] [Finite ι]\n    (μ : V →ₗ[K] V →ₗ[K] V) (ν : W →ₗ[K] W →ₗ[K] W)\n    (b : Module.Basis ι K V) (c : Module.Basis ι K W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The products are commutative and $K$-bilinear. A natural basis has zero products between distinct basis vectors.",
+      "id": "natural-basis",
+      "lean_fragment": "(∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the graph of $A$ the edge $i\\to j$ is present exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero. In the graph of $B$ it is present exactly when the coefficient of $f_j$ in $f_i^2$ is nonzero. Loops count as edges.",
+      "id": "directed-square-support",
+      "lean_fragment": "(∀ i j, (b.repr (μ (b i) (b i)) j ≠ 0) ↔ (c.repr (ν (c i) (c i)) j ≠ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subalgebra is a $K$-linear subspace closed under multiplication, including the zero subspace and the whole space. Its natural basis is chosen within the subspace itself.",
+      "id": "all-subalgebras",
+      "lean_fragment": "∀ (S : Submodule K V) (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S),\n    KMVQuestion12Graph.IsEvolutionAlgebra (KMVQuestion12Graph.inheritedProduct μ S closed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the two directed graphs have the same edges, is $A$ hereditary if and only if $B$ is hereditary?",
+      "id": "affirmative-graph-detection",
+      "lean_fragment": "(KMVQuestion12Graph.Hereditary μ ↔ KMVQuestion12Graph.Hereditary ν)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative single-digraph assertion for two finite-dimensional presentations over a common field of characteristic zero. Equal directed support, including loops, must imply equivalent heredity status.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel pose Question 12 in arXiv:2610.22248v1. Section 1.4.1 credits Ladra and Pérez-Rodríguez with the regular case. The later single-digraph refutation belongs to the TrureTuring contributors.",
+      "motivation": "An associated digraph retains precisely the nonzero square coefficients. Question 12 asks whether this graph information determines whether every subalgebra admits its own natural basis.",
+      "statement": "Let $A$ and $B$ be finite-dimensional evolution algebras over the same field $K$ of characteristic zero, with specified natural bases $(e_i)_{i\\in I}$ and $(f_i)_{i\\in I}$ indexed by the same finite set. Each basis gives a directed graph on $I$. In the graph of $A$ the edge $i\\to j$ is present exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero. In the graph of $B$ it is present exactly when the coefficient of $f_j$ in $f_i^2$ is nonzero. Loops count as edges.\n\nIf the two directed graphs have the same edges, is $A$ hereditary if and only if $B$ is hereditary? Here an evolution algebra is hereditary if each of its subalgebras is an evolution algebra under the inherited multiplication.",
+      "title": "Can a single associated digraph detect heredity in characteristic zero? (Kaygorodov–Martín González–Viruel, Question 12)"
+    },
+    "zh": {
+      "contribution": "冻结目标将单图读取写成肯定命题。在同一个特征零域上，两组有限自然基若给出完全相同的有向支撑，包括自环，两代数的遗传性就应等价。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 提出第 12 问。第 1.4.1 节将正则情形归功于 Ladra 和 Pérez-Rodríguez。后续单图否证归于 TrureTuring 贡献者。",
+      "motivation": "关联有向图保留各基向量平方的非零系数位置。第 12 问关注这些信息能否决定每个子代数都具有自身自然基的性质。",
+      "statement": "设 $A$ 和 $B$ 是同一个特征零域 $K$ 上的有限维演化代数，分别给定以同一有限集合 $I$ 为指标的自然基 $(e_i)_{i\\in I}$ 和 $(f_i)_{i\\in I}$。每组自然基在 $I$ 上给出一张有向图。$A$ 的关联图存在边 $i\\to j$ 当且仅当 $e_i^2$ 中 $e_j$ 的系数非零。$B$ 的关联图存在这条边当且仅当 $f_i^2$ 中 $f_j$ 的系数非零。自环也计为边。\n\n若两张有向图的边完全相同，是否有 $A$ 具有遗传性当且仅当 $B$ 具有遗传性？这里，演化代数具有遗传性是指它的每个子代数在继承的乘法下都是演化代数。",
+      "title": "单个关联有向图能否识别特征零演化代数的遗传性（Kaygorodov–Martín González–Viruel 问题 12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152747-B3FB-KMVQuestion12HeredityGraphDetection",
+  "review_scope": {
+    "boundary_cases": "Empty bases are admitted, loops count and zero square columns give no outgoing edges. All multiplication-closed subspaces lie in the hereditary quantifier, including zero and the entire carrier.",
+    "correspondence": {
+      "conclusion": "For any two such presentations with matching directed support, their algebras have equivalent hereditary status. The registered assertion is affirmative and the cited result negates it.",
+      "correspondence": "The Lean target uses bilinear maps for the products, finite Module.Basis families for the presentations, repr for the directed support, and product-restricted submodules for hereditary status.",
+      "definitions": "Section 1.1 defines a natural basis by zero mixed products and defines i-to-j adjacency by the nonzero j-coordinate of the square of basis vector i. Heredity uses the intrinsic natural basis of a multiplication-closed subspace.",
+      "hypotheses": "The README selects two finite-dimensional evolution algebras over one characteristic-zero field, displayed natural bases indexed together, and equality of their directed edges at every pair of indices.",
+      "reviewer": "site-review-spf7eRhFvNO__5FWQVksSF6Kj_uvpNp9VBzmMlU89P0",
+      "scope": "The frozen statement selects the one-digraph interpretation and a common characteristic-zero field. The general characterization, tensor products, direct sums and ideals are separate parts of Question 12. Full graph-family detection is a distinct reading.",
+      "source_statement": "Question 12 in arXiv:2610.22248v1, §2.2.2, p. 22, asks “Is this property detected by the graphs?” The preceding sentence identifies the property as every subalgebra being an evolution algebra."
+    },
+    "dependencies": "The source uses the definitions in §1.1 and the distinction explained in §1.4.1. The target depends on Mathlib linear algebra. The cited TrureTuring result supplies a separate proof artifact for the negation.",
+    "domains": "The target quantifies over small fields of characteristic zero and finite-dimensional K-vector spaces presented on a common finite type. Finite coordinate realizations allow relabelling along any vertex bijection.",
+    "nonvacuity": "Zero multiplication with arbitrary finite coordinate bases satisfies the hypotheses for equal supports. The recorded rational examples satisfy the same hypotheses with different hereditary status.",
+    "preparer": "site-publication-53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
+    "reviewer": "site-review-spf7eRhFvNO__5FWQVksSF6Kj_uvpNp9VBzmMlU89P0",
+    "source_sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf",
+    "target_digest": "150bd2f01e5e44b43a4b86a68a8ddac3ff965380efae33861d54448741f1e5e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, second sentence, “Is this property detected by the graphs?” The natural basis, associated digraph and finite-dimensional convention are in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel pose the graph-detection question in the survey. Their §1.4.1 credits Ladra and Pérez-Rodríguez for heredity of regular evolution algebras as a special case. TrureTuring contributors refute the single-graph assertion in characteristic zero in D5.S3.QuadraticForms.EvolutionAlgebras.HeredityGraphRefutation.result at 70996b960d2cd874030af808348326f314616b98. Both rational examples have the complete directed graph with loops for their displayed natural bases, while only one is hereditary.",
+    "revision": "53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
+    "sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf"
+  },
+  "source_digest": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf",
+  "sources": {
+    "README.md": {
+      "sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An evolution algebra has a commutative bilinear product and a natural basis. -/\ndef KMVQuestion12Graph.IsEvolutionAlgebra {K V : Type} [Field K]\n    [AddCommGroup V] [Module K V] (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- Restrict the product to a multiplication-closed linear subspace. -/\nnoncomputable def KMVQuestion12Graph.inheritedProduct {K V : Type} [Field K]\n    [AddCommGroup V] [Module K V] (μ : V →ₗ[K] V →ₗ[K] V) (S : Submodule K V)\n    (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S) :\n    S →ₗ[K] S →ₗ[K] S :=\n  (μ.domRestrict₁₂ S S).codRestrict₂ S.subtype Subtype.val_injective\n    (fun x y => ⟨⟨μ x.val y.val, closed x.val y.val x.property y.property⟩, rfl⟩)\n\n/-- A hereditary evolution algebra has an intrinsic natural basis in each subalgebra. -/\ndef KMVQuestion12Graph.Hereditary {K V : Type} [Field K]\n    [AddCommGroup V] [Module K V] (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ (S : Submodule K V) (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S),\n    KMVQuestion12Graph.IsEvolutionAlgebra (KMVQuestion12Graph.inheritedProduct μ S closed)\n\n/-- The affirmative single-graph assertion in Question 12 of arXiv:2610.22248v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [CharZero K]\n    (V W ι : Type) [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] [Finite ι]\n    (μ : V →ₗ[K] V →ₗ[K] V) (ν : W →ₗ[K] W →ₗ[K] W)\n    (b : Module.Basis ι K V) (c : Module.Basis ι K W),\n    KMVQuestion12Graph.IsEvolutionAlgebra μ →\n    KMVQuestion12Graph.IsEvolutionAlgebra ν →\n    (∀ i j, i ≠ j → μ (b i) (b j) = 0) →\n    (∀ i j, i ≠ j → ν (c i) (c j) = 0) →\n    (∀ i j, (b.repr (μ (b i) (b i)) j ≠ 0) ↔ (c.repr (ν (c i) (c i)) j ≠ 0)) →\n    (KMVQuestion12Graph.Hereditary μ ↔ KMVQuestion12Graph.Hereditary ν)\n",
+    "state": "preparing",
+    "target_digest": "150bd2f01e5e44b43a4b86a68a8ddac3ff965380efae33861d54448741f1e5e0"
+  },
+  "target_id": "proposition"
+}
