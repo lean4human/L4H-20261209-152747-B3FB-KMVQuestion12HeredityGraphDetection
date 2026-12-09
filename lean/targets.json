@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152747-B3FB-KMVQuestion12HeredityGraphDetection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be finite-dimensional evolution algebras over the same field $K$ of characteristic zero, with specified natural bases $(e_i)_{i\\in I}$ and $(f_i)_{i\\in I}$ indexed by the same finite set. Each basis gives a directed graph on $I$. In the graph of $A$ the edge $i\\to j$ is present exactly when the coefficient of $e_j$ in $e_i^2$ is nonzero. In the graph of $B$ it is present exactly when the coefficient of $f_j$ in $f_i^2$ is nonzero. Loops count as edges.\n\nIf the two directed graphs have the same edges, is $A$ hereditary if and only if $B$ is hereditary? Here an evolution algebra is hereditary if each of its subalgebras is an evolution algebra under the inherited multiplication.",
+          "title": "Can a single associated digraph detect heredity in characteristic zero? (Kaygorodov–Martín González–Viruel, Question 12)",
+          "value": "The associated digraph records which square coefficients are nonzero. This question tests whether that information suffices to determine the existence of natural bases throughout the subalgebra lattice."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 是同一个特征零域 $K$ 上的有限维演化代数，分别给定以同一有限集合 $I$ 为指标的自然基 $(e_i)_{i\\in I}$ 和 $(f_i)_{i\\in I}$。每组自然基在 $I$ 上给出一张有向图。$A$ 的关联图存在边 $i\\to j$ 当且仅当 $e_i^2$ 中 $e_j$ 的系数非零。$B$ 的关联图存在这条边当且仅当 $f_i^2$ 中 $f_j$ 的系数非零。自环也计为边。\n\n若两张有向图的边完全相同，是否有 $A$ 具有遗传性当且仅当 $B$ 具有遗传性？这里，演化代数具有遗传性是指它的每个子代数在继承的乘法下都是演化代数。",
+          "title": "单个关联有向图能否识别特征零演化代数的遗传性（Kaygorodov–Martín González–Viruel 问题 12）",
+          "value": "关联有向图记录基向量平方的哪些系数非零。本题追问这些信息能否决定代数的每个子代数是否都具有自然基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, second sentence, “Is this property detected by the graphs?” The natural basis, associated digraph and finite-dimensional convention are in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel pose the graph-detection question in the survey. Their §1.4.1 credits Ladra and Pérez-Rodríguez for heredity of regular evolution algebras as a special case. TrureTuring contributors refute the single-graph assertion in characteristic zero in D5.S3.QuadraticForms.EvolutionAlgebras.HeredityGraphRefutation.result at 70996b960d2cd874030af808348326f314616b98. Both rational examples have the complete directed graph with loops for their displayed natural bases, while only one is hereditary.",
+        "revision": "53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
+        "sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf"
+      },
+      "state": "preparing",
+      "target_digest": "150bd2f01e5e44b43a4b86a68a8ddac3ff965380efae33861d54448741f1e5e0"
+    }
+  }
 }
