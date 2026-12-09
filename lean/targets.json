@@ -24,6 +24,30 @@
           "value": "关联有向图记录基向量平方的哪些系数非零。本题追问这些信息能否决定代数的每个子代数是否都具有自然基。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty bases are admitted, loops count and zero square columns give no outgoing edges. All multiplication-closed subspaces lie in the hereditary quantifier, including zero and the entire carrier.",
+        "correspondence": {
+          "conclusion": "For any two such presentations with matching directed support, their algebras have equivalent hereditary status. The registered assertion is affirmative and the cited result negates it.",
+          "correspondence": "The Lean target uses bilinear maps for the products, finite Module.Basis families for the presentations, repr for the directed support, and product-restricted submodules for hereditary status.",
+          "definitions": "Section 1.1 defines a natural basis by zero mixed products and defines i-to-j adjacency by the nonzero j-coordinate of the square of basis vector i. Heredity uses the intrinsic natural basis of a multiplication-closed subspace.",
+          "hypotheses": "The README selects two finite-dimensional evolution algebras over one characteristic-zero field, displayed natural bases indexed together, and equality of their directed edges at every pair of indices.",
+          "reviewer": "site-review-spf7eRhFvNO__5FWQVksSF6Kj_uvpNp9VBzmMlU89P0",
+          "scope": "The frozen statement selects the one-digraph interpretation and a common characteristic-zero field. The general characterization, tensor products, direct sums and ideals are separate parts of Question 12. Full graph-family detection is a distinct reading.",
+          "source_statement": "Question 12 in arXiv:2610.22248v1, §2.2.2, p. 22, asks “Is this property detected by the graphs?” The preceding sentence identifies the property as every subalgebra being an evolution algebra."
+        },
+        "dependencies": "The source uses the definitions in §1.1 and the distinction explained in §1.4.1. The target depends on Mathlib linear algebra. The cited TrureTuring result supplies a separate proof artifact for the negation.",
+        "domains": "The target quantifies over small fields of characteristic zero and finite-dimensional K-vector spaces presented on a common finite type. Finite coordinate realizations allow relabelling along any vertex bijection.",
+        "evidence": {
+          "audit_sha256": "a8cfa2b91eb59a0cb3a063b0956606522a2b352a82fa3f22b4f213a5c4236a2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96c99627b47b38be3a96bc9fa05de8e0954845e9b6fbcfc5ba670d6ac1c2fe7c"
+        },
+        "nonvacuity": "Zero multiplication with arbitrary finite coordinate bases satisfies the hypotheses for equal supports. The recorded rational examples satisfy the same hypotheses with different hereditary status.",
+        "preparer": "site-publication-53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
+        "reviewer": "site-review-spf7eRhFvNO__5FWQVksSF6Kj_uvpNp9VBzmMlU89P0",
+        "source_sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf",
+        "target_digest": "150bd2f01e5e44b43a4b86a68a8ddac3ff965380efae33861d54448741f1e5e0"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "53aaa52eb1eb91c88ec1547d1dd625a54c6e1bdc",
         "sha256": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "150bd2f01e5e44b43a4b86a68a8ddac3ff965380efae33861d54448741f1e5e0"
     }
   }
