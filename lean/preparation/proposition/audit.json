@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty index type gives two zero-dimensional spaces. The finite quantifier also admits singleton sets, and finite bases can be relabelled by finite coordinate types.",
+      "clause": "field-and-finite-presentations",
+      "conclusion": "The quantified data describe every finite pair of these presentations on a shared index set. Equal graph data will be compared after the bases are chosen.",
+      "definitions": "Module.Basis supplies a spanning linearly independent family over K. A finite index type therefore makes both modules finite-dimensional with the same dimension.",
+      "dependencies": "The finite-dimensional convention and the definition of a natural basis come from §1.1. The typed bases and bilinear maps use Mathlib linear algebra.",
+      "hypotheses": "Field and CharZero constrain the shared scalar field. Each carrier is an additive commutative group and K-module, and each of the two maps is K-bilinear.",
+      "nonvacuity": "Take K to be the rationals with coordinate bases on a nonzero finite-dimensional space and zero multiplication. Both presentations then have natural bases.",
+      "quantifiers": "The universal binders choose one field and then independently choose two modules, two products and two displayed bases. The same finite index type parametrizes both bases.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel pose the graph question in §2.2.2. The frozen README selects a common characteristic-zero field and one presented graph per algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation on distinct indices is vacuous for an empty or singleton basis. Squares may be zero, which admits degenerate evolution algebras.",
+      "clause": "natural-basis",
+      "conclusion": "Both products are evolution algebras and the bases used to take square coefficients are their specified natural bases.",
+      "definitions": "The two nested K-linear maps encode the multiplication. The all-indices condition on the distinct basis vectors is exactly the natural-basis condition from §1.1.",
+      "dependencies": "Bilinearity and the vanishing mixed products imply commutativity by expansion in a basis, so the explicit commutativity conjunct agrees with the survey definition.",
+      "hypotheses": "The target asks for IsEvolutionAlgebra on μ and ν and imposes the distinct-index equation on b and c themselves. These hypotheses make the graph bases natural.",
+      "nonvacuity": "Coordinate bases of finite-dimensional algebras with zero multiplication satisfy the natural-basis tests for both displayed bases and witness commutativity.",
+      "quantifiers": "IsEvolutionAlgebra tests commutativity on every pair of vectors and asks for an existing basis with zero mixed products. The outer target also tests both displayed bases.",
+      "scope_and_credit": "The natural-basis condition belongs to §1.1 of the survey. It applies to general finite-dimensional evolution algebras in the stated field range, including imperfect ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero basis square gives a vertex with no outgoing edges. A nonzero coefficient on the squaring basis vector gives a loop.",
+      "clause": "directed-square-support",
+      "conclusion": "The hypothesis expresses equality of the two directed edge sets on their common vertices and retains the direction and all loop data.",
+      "definitions": "In each graph, the source is the basis vector being squared and the destination is the coordinate tested by repr. A nonzero coordinate gives the directed edge.",
+      "dependencies": "The adjacency rule is the definition of Γ(A,B) in §1.1. In Lean the coordinate function comes from Module.Basis.repr.",
+      "hypotheses": "The pointwise equivalence compares adjacency on the presented bases. A vertex bijection respecting edges can be expressed by reindexing a basis before the comparison.",
+      "nonvacuity": "Two zero products on the same indexed coordinate space give equal empty edge sets. The cited fixed counterexample gives equal complete directed edge sets with loops.",
+      "quantifiers": "The edge hypothesis ranges over every ordered pair of indices in the shared type, including the diagonal i equal to j.",
+      "scope_and_credit": "The survey defines the graph for a chosen natural basis. The frozen proposition compares one such graph per presentation, the reading supported by the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero submodule has the empty basis and the whole space inherits the presented natural basis up to its canonical identification. Every intermediate closed subspace is included.",
+      "clause": "all-subalgebras",
+      "conclusion": "Heredity requires each such subspace to be an evolution algebra, with a natural basis chosen anew inside the subspace.",
+      "definitions": "A submodule over the field is a linear subspace. inheritedProduct restricts both inputs and the output, and its value in the ambient space is the original product.",
+      "dependencies": "Section 1.4.1 discusses arbitrary subalgebras and the stronger condition of a natural basis extendable to the ambient algebra. The target uses the intrinsic basis condition of Question 12.",
+      "hypotheses": "Both membership hypotheses are evaluated in S. Closure ensures that the product lands in S and gives the subtype proof for the restricted bilinear map.",
+      "nonvacuity": "Every subspace is multiplication-closed for the zero product. Any linear basis of such a subspace is natural for the inherited zero product.",
+      "quantifiers": "For each submodule and its multiplication closure proof, IsEvolutionAlgebra requires the existence of a natural basis of that submodule under the inherited product.",
+      "scope_and_credit": "The survey summarizes an intrinsic heredity result for regular algebras from Ladra and Pérez-Rodríguez in [77]. The frozen heredity predicate applies to all the closed subspaces specified in Question 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping the presentations reverses the two directions. Equal support for two zero-dimensional presentations yields two hereditary algebras.",
+      "clause": "affirmative-graph-detection",
+      "conclusion": "wishpool_target_prop states the affirmative detection assertion. A pair with equal support and differing heredity status establishes its negation.",
+      "definitions": "The conclusion compares the two intrinsic heredity predicates. The two directions of the equivalence express invariance within a graph isomorphism class.",
+      "dependencies": "The graph predicate is defined by the ordered coordinate test. The heredity predicates use the product restrictions, and the later refutation is a separate declaration from the frozen target.",
+      "hypotheses": "The ambient hypotheses include a common characteristic-zero field, finite displayed natural bases indexed together and equality of every directed square-support edge.",
+      "nonvacuity": "The fixed TrureTuring theorem uses two three-dimensional rational examples with identical displayed looped digraphs and opposite heredity status, so the premises permit an actual counterexample.",
+      "quantifiers": "The field, presentations and equal-support data are universally quantified. The equivalence must hold for every pair satisfying these hypotheses.",
+      "scope_and_credit": "Question 12 sentence two poses detection. The fixed TrureTuring result addresses the registered single-graph assertion. Question 17 expressly distinguishes single graphs and full graph families for other properties.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96c99627b47b38be3a96bc9fa05de8e0954845e9b6fbcfc5ba670d6ac1c2fe7c",
+  "repository": "lean4human/L4H-20261209-152747-B3FB-KMVQuestion12HeredityGraphDetection",
+  "reviewer_operation": "site-review-spf7eRhFvNO__5FWQVksSF6Kj_uvpNp9VBzmMlU89P0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen assertion and its definitions are covered by five obligations. The source context locates the graph sentence and its hereditary antecedent. The obligations account for the shared characteristic-zero field and finite presentations, natural bases for both products, directed square-support equality including loops, heredity on every multiplication-closed subspace with its inherited product and the affirmative equivalence. These are the mathematical conditions of the registered single-digraph reading of Question 12. Its characterization, product-preservation and ideal sentences have independent coordinates.",
+  "source_digest": "84efc43d3eb62732557d13603e94fd78615dc63598758493d70cb108498dadcf",
+  "target_id": "proposition"
+}
